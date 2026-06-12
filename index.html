@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Root & Ripe | India's First Premium Fruit Chip Brand</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: #0B0C10; color: #F5F5F7; overflow-x: hidden; line-height: 1.6; }
+        
+        header { width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; z-index: 1000; background: rgba(11, 12, 16, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .brand-name { font-size: 1.5rem; font-weight: 900; letter-spacing: 2px; color: #8DB87C; text-transform: uppercase; }
+        nav a { color: #F5F5F7; text-decoration: none; margin-left: 30px; font-weight: 500; font-size: 0.95rem; }
+        nav a:hover, nav a.active { color: #8DB87C; }
+
+        .hero { min-height: 80vh; padding: 140px 5% 60px; display: flex; align-items: center; background: radial-gradient(circle at 80% 50%, rgba(141, 184, 124, 0.08) 0%, transparent 60%); }
+        .hero-content { max-width: 700px; }
+        .badge { display: inline-block; border: 1px solid #8DB87C; color: #8DB87C; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; }
+        .hero h1 { font-size: 3.8rem; line-height: 1.1; font-weight: 900; margin-bottom: 24px; text-transform: uppercase; }
+        .hero h1 span { color: #8DB87C; }
+        .hero p { font-size: 1.2rem; color: #8E8E93; margin-bottom: 40px; }
+
+        .trust-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 40px 5%; background: #12141C; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .pillar-card { text-align: center; padding: 20px; }
+        .pillar-card h3 { color: #8DB87C; font-size: 1.1rem; margin-bottom: 8px; text-transform: uppercase; }
+        .pillar-card p { font-size: 0.9rem; color: #8E8E93; }
+
+        .showcase-section { padding: 100px 5%; text-align: center; }
+        .section-title { font-size: 2.8rem; text-transform: uppercase; margin-bottom: 16px; }
+        .section-subtitle { color: #8E8E93; max-width: 600px; margin: 0 auto 50px; }
+
+        .controls { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-bottom: 50px; }
+        .filter-group { display: flex; background: rgba(255,255,255,0.03); padding: 6px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.08); }
+        .btn-filter { background: transparent; border: none; color: #8E8E93; padding: 12px 28px; border-radius: 30px; cursor: pointer; font-weight: 600; text-transform: uppercase; font-size: 0.9rem; transition: all 0.3s; }
+        
+        .btn-filter.active[data-type] { background: #8DB87C; color: #0B0C10; }
+        .btn-filter.active[data-flavor="peri-peri"] { background: #E23E2A; color: #fff; }
+        .btn-filter.active[data-flavor="signature"] { background: #D4AF37; color: #0B0C10; }
+
+        .display-stage { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; background: #12141C; border-radius: 24px; padding: 60px; text-align: left; border: 1px solid rgba(255,255,255,0.03); max-width: 1100px; margin: 0 auto; }
+        .visual-side { display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); border-radius: 16px; padding: 40px; min-height: 400px; }
+        .visual-side p { font-style: italic; color: #8E8E93; text-align: center; }
+        
+        .details-side h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 12px; }
+        .tag-row { display: flex; gap: 15px; margin-bottom: 24px; }
+        .tag { background: rgba(141, 184, 124, 0.1); color: #8DB87C; padding: 4px 14px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; }
+        .desc { color: #8E8E93; font-size: 1.05rem; margin-bottom: 30px; }
+        
+        .info-box { border-left: 3px solid #8DB87C; padding-left: 20px; margin-bottom: 30px; }
+        .info-label { font-size: 0.8rem; text-transform: uppercase; color: #8E8E93; letter-spacing: 1px; margin-bottom: 4px; }
+        .info-value { font-size: 1rem; color: #F5F5F7; }
+
+        .about-section { padding: 100px 5%; max-width: 900px; margin: 0 auto; }
+        .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 50px; }
+        .about-card { background: #12141C; padding: 40px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.03); }
+        .about-card h3 { color: #8DB87C; text-transform: uppercase; margin-bottom: 16px; font-size: 1.3rem; }
+        .about-card p { color: #8E8E93; font-size: 1rem; margin-bottom: 16px; }
+
+        footer { background: #06070a; padding: 80px 5% 40px; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 100px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto 60px; }
+        .footer-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #8DB87C; margin-bottom: 20px; }
+        .footer-text { color: #8E8E93; font-size: 0.95rem; margin-bottom: 20px; }
+        .contact-detail { font-size: 0.95rem; color: #8E8E93; margin-bottom: 8px; }
+        .contact-detail strong { color: #F5F5F7; }
+        
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .trust-pillars { grid-template-columns: 1fr; }
+            .display-stage { grid-template-columns: 1fr; padding: 30px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-name">Root & Ripe</div>
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">Our Story</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="badge">India's First Premium Fruit Chip Brand</div>
+            <h1>Rooted in Nature.<br><span>Reaching the World.</span></h1>
+            <p>Premium healthy and natural fruit chips made exactly the way nature intended. Real ingredients. Minimal processing. Zero compromises.</p>
+        </div>
+    </section>
+
+    <section class="trust-pillars">
+        <div class="pillar-card">
+            <h3>Real Fruit</h3>
+            <p>Sourced directly from premium orchards.</p>
+        </div>
+        <div class="pillar-card">
+            <h3>Never Fried</h3>
+            <p>Dehydrated gently to seal natural crunch.</p>
+        </div>
+        <div class="pillar-card">
+            <h3>No Added Oil</h3>
+            <p>Pure nutritional integrity in every bite.</p>
+        </div>
+        <div class="pillar-card">
+            <h3>Zero Compromise</h3>
+            <p>No added chemical preservatives or artificial elements.</p>
+        </div>
+    </section>
+
+    <section class="showcase-section" id="products">
+        <h2 class="section-title">Explore Our Range</h2>
+        <p class="section-subtitle">Toggle through our fruit selections and bold flavors to see ingredients and details.</p>
+
+        <div class="controls">
+            <div class="filter-group">
+                <button class="btn-filter active" data-type="apple">Apple</button>
+                <button class="btn-filter" data-type="banana">Banana</button>
+                <button class="btn-filter" data-type="pineapple">Pineapple</button>
+            </div>
+            <div class="filter-group">
+                <button class="btn-filter active" data-flavor="peri-peri">Peri Peri 🔥</button>
+                <button class="btn-filter" data-flavor="signature">Signature ✨</button>
+            </div>
+        </div>
+
+        <div class="display-stage">
+            <div class="visual-side">
+                <div>
+                    <div id="product-badge" style="display:inline-block; padding: 6px 14px; font-weight:800; border-radius:4px; text-transform:uppercase; font-size:0.8rem; margin-bottom:20px;">Peri Peri</div>
+                    <p style="font-size:1.1rem; color:#FFF; font-weight:600;">[ Packaging Image Display Configuration Active ]</p>
+                    <p style="font-size:0.85rem; margin-top:10px; max-width:300px;" id="asset-path-label"></p>
+                </div>
+            </div>
+            <div class="details-side">
+                <h2 id="p-title">Apple Peri Peri Fruit Chips</h2>
+                <div class="tag-row">
+                    <span class="tag">Net Weight: 25g</span>
+                    <span class="tag" id="p-profile">Taste: Sweet • Tangy • Spicy</span>
+                </div>
+                <p class="desc" id="p-desc">Sweet, crisp apples meet the bold kick of peri peri seasoning in a snack that's anything but ordinary.</p>
+                
+                <div class="info-box">
+                    <div class="info-label">Ingredients Used</div>
+                    <div class="info-value" id="p-ingredients">Apple, Peri Peri Seasoning (Natural Spices & Herbs), Salt.</div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Brand Philosophy</div>
+                    <div class="info-value">Premium healthy and natural food, made the way nature intended. Real ingredients. Minimal processing. Zero compromise. Every single time.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2 class="section-title" style="text-align:center;">Our Corporate Manifesto</h2>
+        <p class="section-subtitle" style="text-align:center;">To lead a global shift from artificial to authentic.</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>Who We Are & How We Started</h3>
+                <p>Root & Ripe was born from a deeply personal frustration. The healthy snack aisle was full of products that promised nutrition but delivered compromise — artificial additives, excessive processing, and flavors that felt manufactured rather than earned. We believed there was a better way.</p>
+                <p>Starting with premium dehydrated fruit chips made from whole, real fruits — Apple, Banana, and Pineapple — we set out to prove that honest ingredients and extraordinary flavor are not a trade-off. They are a standard.</p>
+            </div>
+
+            <div class="about-card">
+                <h3>What Our Name Means</h3>
+                <p><strong>Root</strong> speaks to origin — to the soil, the source, and the belief that great food starts long before the factory floor.</p>
+                <p><strong>Ripe</strong> speaks to quality — to harvesting at peak, processing at the right moment, and delivering nature's best rather than nature's compromise.</p>
+                <p>Together, Root & Ripe represents our commitment to food that is honest from the ground up.</p>
+            </div>
+
+            <div class="about-card">
+                <h3>Our Core Anchors</h3>
+                <p><strong>Our Purpose:</strong> We exist for the consumer who reads ingredient labels, questions what they put in their body, and refuses to settle for food that looks healthy but is not.</p>
+                <p><strong>Our Destination:</strong> Rooted in India and reaching the world, we are on a deliberate path toward becoming a globally recognized healthy and natural food company, expanding across South Asia, the Middle East, Europe, and beyond.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-title">Root & Ripe Corporate HQ</div>
+                <p class="footer-text">Every product that carries the Root & Ripe name is our personal commitment to you. A commitment to real ingredients, traceable sources, minimal processing, and a standard of quality we will never negotiate.</p>
+                
+                <div class="contact-detail"><strong>Manufactured By:</strong> Kaveri Farms, Krishna Temple Street, Mangiturthi, Pithapuram, Kakinada, Andhra Pradesh - 533450</div>
+            </div>
+            <div>
+                <div class="footer-title">Communications Hub</div>
+                <div class="contact-detail"><strong>Mobile Support:</strong> +91 9000843195</div>
+                <div class="contact-detail"><strong>Corporate Email:</strong> support@rootandripe.com</div>
+                <div class="contact-detail" style="margin-top:20px; color:#8DB87C;"><strong>Follow Our Ecosystem:</strong></div>
+                <div class="contact-detail">Instagram • Facebook • YouTube: @rootnripe</div>
+            </div>
+        </div>
+        <div style="text-align:center; padding-top:40px; border-top:1px solid rgba(255,255,255,0.05); color:#8E8E93; font-size:0.9rem;">
+            © 2026 Root & Ripe. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        const catalog = {
+            "apple": {
+                "peri-peri": {
+                    title: "Apple Peri Peri Fruit Chips",
+                    desc: "Sweet, crisp apples meet the bold kick of peri peri seasoning in a snack that's anything but ordinary. Crafted from real apples and carefully seasoned with a vibrant blend of natural spices and herbs, Root & Ripe Apple Peri Peri delivers the perfect balance of fruity sweetness, tangy zest, and satisfying heat.",
+                    ingredients: "Apple, Peri Peri Seasoning (Natural Spices & Herbs), Salt.",
+                    profile: "Sweet • Tangy • Heat",
+                    badgeColor: "#E23E2A", textColor: "#FFF",
+                    path: "Local System Reference: FG/Chatgpt/apple-peri-peri-final-product-image-front.png"
+                },
+                "signature": {
+                    title: "Apple Signature Fruit Chips",
+                    desc: "Introducing the flavour that defines Root & Ripe. Apple Signature combines the natural sweetness of real apples with a carefully crafted blend of tangy spices, aromatic herbs, and signature seasoning for a uniquely satisfying snacking experience. A modern take on fruit snacking.",
+                    ingredients: "Apple, Signature Seasoning Blend (Black Salt, Chat Masala, Mango Powder, Natural Spices, Herbs, Salt and Natural Flavouring).",
+                    profile: "Sweet • Tangy • Savoury",
+                    badgeColor: "#D4AF37", textColor: "#0B0C10",
+                    path: "Local System Reference: FG/Chatgpt/apple-signature-final-product-image-front.png"
+                }
+            },
+            "banana": {
+                "peri-peri": {
+                    title: "Banana Peri Peri Fruit Chips",
+                    desc: "Crunchy, satisfying, and packed with bold flavour, Root & Ripe Banana Peri Peri Fruit Chips bring together the natural goodness of real bananas with the fiery zest of peri peri seasoning. The result is a uniquely delicious snack that balances subtle banana sweetness with tangy, spicy notes and an irresistible crunch.",
+                    ingredients: "Banana, Peri Peri Seasoning (Chilli, Paprika, Garlic, Onion, Natural Herbs & Spices), Salt.",
+                    profile: "Sweet • Tangy • Spicy",
+                    badgeColor: "#E23E2A", textColor: "#FFF",
+                    path: "Local System Reference: FG/Chatgpt/banana-peri-peri-final-product-image-front.png"
+                },
+                "signature": {
+                    title: "Banana Signature Fruit Chips",
+                    desc: "Comforting, flavourful, and irresistibly crunchy, Root & Ripe Banana Signature Fruit Chips are crafted from real bananas and finished with our exclusive signature seasoning blend. The natural sweetness of banana pairs beautifully with tangy chat masala, black salt, mango powder, and aromatic spices.",
+                    ingredients: "Banana, Signature Seasoning Blend (Black Salt, Chat Masala, Mango Powder, Natural Spices, Herbs, Salt and Natural Flavouring).",
+                    profile: "Sweet • Tangy • Savoury",
+                    badgeColor: "#D4AF37", textColor: "#0B0C10",
+                    path: "Local System Reference: FG/Chatgpt/banana-signature-final-product-image-front.png"
+                }
+            },
+            "pineapple": {
+                "peri-peri": {
+                    title: "Pineapple Peri Peri Fruit Chips",
+                    desc: "Tropical sweetness meets fiery flavour. Root & Ripe Pineapple Peri Peri Fruit Chips bring together the naturally juicy taste of real pineapple with a bold peri peri seasoning blend to create a snack that's vibrant, exciting, and unforgettable. Light, crispy, and packed with real fruit goodness.",
+                    ingredients: "Pineapple, Peri Peri Seasoning (Chilli, Paprika, Garlic, Onion, Natural Herbs & Spices), Salt.",
+                    profile: "Sweet • Tangy • Spicy",
+                    badgeColor: "#E23E2A", textColor: "#FFF",
+                    path: "Local System Reference: FG/Chatgpt/pineapple-peri-peri-final-product-image-front.png"
+                },
+                "signature": {
+                    title: "Pineapple Signature Fruit Chips",
+                    desc: "Meet the flavour that brings a tropical twist to the Root & Ripe signature experience. Pineapple Signature combines the naturally sweet and tangy taste of real pineapple with a carefully balanced blend of chat masala, black salt, mango powder, and aromatic spices to create a uniquely addictive crunch.",
+                    ingredients: "Pineapple, Signature Seasoning Blend (Black Salt, Chat Masala, Mango Powder, Natural Spices, Herbs, Salt and Natural Flavouring).",
+                    profile: "Sweet • Tangy • Savoury",
+                    badgeColor: "#D4AF37", textColor: "#0B0C10",
+                    path: "Local System Reference: FG/Chatgpt/pineapple-signature-final-product-image-front.png"
+                }
+            }
+        };
+
+        let currentType = "apple";
+        let currentFlavor = "peri-peri";
+
+        function renderStage() {
+            const variant = catalog[currentType][currentFlavor];
+            document.getElementById("p-title").innerText = variant.title;
+            document.getElementById("p-desc").innerText = variant.desc;
+            document.getElementById("p-ingredients").innerText = variant.ingredients;
+            document.getElementById("p-profile").innerText = "Taste: " + variant.profile;
+            
+            const badge = document.getElementById("product-badge");
+            badge.innerText = currentFlavor.replace("-", " ");
+            badge.style.backgroundColor = variant.badgeColor;
+            badge.style.color = variant.textColor;
+
+            document.getElementById("asset-path-label").innerText = variant.path;
+        }
+
+        document.querySelectorAll("[data-type]").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+                e.target.classList.add("active");
+                currentType = e.target.getAttribute("data-type");
+                renderStage();
+            });
+        });
+
+        document.querySelectorAll("[data-flavor]").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll("[data-flavor]").forEach(b => b.classList.remove("active"));
+                e.target.classList.add("active");
+                currentFlavor = e.target.getAttribute("data-flavor");
+                renderStage();
+            });
+        });
+
+        window.addEventListener("DOMContentLoaded", renderStage);
+    </script>
+</body>
+</html>
